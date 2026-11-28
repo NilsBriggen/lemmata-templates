@@ -74,6 +74,7 @@ mhchem
 chemgreek
 setspace
 classicthesis
+scrtime
 bera
 eulervm
 mparhack
