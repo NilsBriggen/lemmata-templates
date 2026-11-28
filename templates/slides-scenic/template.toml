@@ -1,0 +1,5 @@
+name = "Visual & scenic"
+description = "An atmospheric 16:9 deck with full-bleed layered twilight background artwork, frosted overlay cards and easy custom photo support."
+order = 43
+category = "Presentations"
+tags = ["slides", "visual", "scenic", "background", "modern", "keynote", "beamer"]

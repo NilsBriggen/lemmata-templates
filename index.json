@@ -38,44 +38,6 @@
       ]
     },
     {
-      "id": "ieee-journal",
-      "name": "IEEE journal",
-      "description": "An IEEE Transactions article with IEEEtran in journal mode: running header, keywords, appendix and author biographies.",
-      "category": "Journals & conferences",
-      "tags": [
-        "ieee",
-        "ieeetran",
-        "journal",
-        "transactions",
-        "two-column",
-        "engineering",
-        "biography"
-      ],
-      "order": 62,
-      "preview": {
-        "path": "preview.png",
-        "size": 48959,
-        "sha256": "42a40d67a2d00455793fa59d9e9690c9359ff84d7d4e3293b31b099e1c740af8"
-      },
-      "files": [
-        {
-          "path": "lemmata.toml",
-          "size": 53,
-          "sha256": "be08c5e6defb604735f0cb0beb751c87ac48758b9908cc9d7d473ef0dab51a1a"
-        },
-        {
-          "path": "main.tex",
-          "size": 5358,
-          "sha256": "a7021fe47e2aa5900a4d4a01f814c8a0923d60240a2ab86237af663466c49b5b"
-        },
-        {
-          "path": "refs.bib",
-          "size": 629,
-          "sha256": "0c9c1b0b96d80a495366451b8b247a248676d3345782ad046e45b42088e199f5"
-        }
-      ]
-    },
-    {
       "id": "acm",
       "name": "ACM sigconf",
       "description": "ACM conference paper with acmart in the sigconf format, with CCS concepts and keywords.",
@@ -108,43 +70,6 @@
           "path": "refs.bib",
           "size": 256,
           "sha256": "158a8a07cd0f378674b000cc52259f462f6fd79eeed74bf1d67f4a9caef12715"
-        }
-      ]
-    },
-    {
-      "id": "acm-journal",
-      "name": "ACM journal",
-      "description": "A single-column ACM journal article with acmart (acmsmall), CCS concepts, keywords and the journal's metadata, as for TOMS or TOPLAS.",
-      "category": "Journals & conferences",
-      "tags": [
-        "acm",
-        "acmart",
-        "acmsmall",
-        "journal",
-        "computer science",
-        "ccs concepts"
-      ],
-      "order": 64,
-      "preview": {
-        "path": "preview.png",
-        "size": 48067,
-        "sha256": "becbc92a7d955b093c3125ea117f4e8379ceb8550750a1fc32fcf4ac86dcf97a"
-      },
-      "files": [
-        {
-          "path": "lemmata.toml",
-          "size": 53,
-          "sha256": "be08c5e6defb604735f0cb0beb751c87ac48758b9908cc9d7d473ef0dab51a1a"
-        },
-        {
-          "path": "main.tex",
-          "size": 4868,
-          "sha256": "848e8ed02c32ba2c03e11d3968c2aa37fc3174005c10a2d5e03b2938a52a05bf"
-        },
-        {
-          "path": "refs.bib",
-          "size": 689,
-          "sha256": "96f8ca7d19c9f8ae94920efff7a986c29d7baaade4207cfe7105aeda0d80c5c1"
         }
       ]
     },
@@ -334,6 +259,39 @@
       ]
     },
     {
+      "id": "cv-modern",
+      "name": "Modern resume",
+      "description": "A clean one-page two-column resume with a tinted sidebar, skill pills, experience entries and project highlights.",
+      "category": "Letters & CV",
+      "tags": [
+        "cv",
+        "resume",
+        "modern",
+        "two-column",
+        "sidebar",
+        "industry",
+        "tech"
+      ],
+      "order": 50,
+      "preview": {
+        "path": "preview.png",
+        "size": 39574,
+        "sha256": "aed79e79a2820cdb6067e093cce0545f13d9bd82fd0eb58691a9d3ceded951e9"
+      },
+      "files": [
+        {
+          "path": "lemmata.toml",
+          "size": 51,
+          "sha256": "176610d2825a76bd1291561768a69f121346a150371bc9c63cc60ed8735e86ca"
+        },
+        {
+          "path": "main.tex",
+          "size": 6409,
+          "sha256": "4ac29caeadd07c6dc636c094a9ec31349e37338dfbcd9b188ed8387797b3aa5e"
+        }
+      ]
+    },
+    {
       "id": "cover-letter",
       "name": "Cover letter",
       "description": "A job-application cover letter with a sender block, paragraphs that say what to write, and no extra class.",
@@ -432,6 +390,38 @@
       ]
     },
     {
+      "id": "invoice",
+      "name": "Invoice",
+      "description": "A clean modern invoice with sender and client blocks, itemized table, tax summary box and payment details.",
+      "category": "Letters & CV",
+      "tags": [
+        "invoice",
+        "billing",
+        "freelance",
+        "business",
+        "quote",
+        "finance"
+      ],
+      "order": 54,
+      "preview": {
+        "path": "preview.png",
+        "size": 23475,
+        "sha256": "c10985d3fa8a56f799703ea5e5c44bf7d8aa374392a4502fe476b0487c8a441d"
+      },
+      "files": [
+        {
+          "path": "lemmata.toml",
+          "size": 51,
+          "sha256": "176610d2825a76bd1291561768a69f121346a150371bc9c63cc60ed8735e86ca"
+        },
+        {
+          "path": "main.tex",
+          "size": 6168,
+          "sha256": "e31ddb3a6b9c75a33b96f6017feca36acdd78be94bd142efd24dc7a2f5847070"
+        }
+      ]
+    },
+    {
       "id": "two-column",
       "name": "Two-column article",
       "description": "A generic two-column paper with a full-width title block, for venues without their own class.",
@@ -495,43 +485,6 @@
           "path": "main.tex",
           "size": 8776,
           "sha256": "fa519f535ecc450030be4ba81df8833090ff48beda623527ca9041d28d09ce34"
-        },
-        {
-          "path": "refs.bib",
-          "size": 882,
-          "sha256": "c3ca208dafc9aa2ae467ef5eb748dd5c1418033d946eb59af77477824356be64"
-        }
-      ]
-    },
-    {
-      "id": "extended-abstract",
-      "name": "Extended abstract",
-      "description": "A two-page, two-column extended abstract for a conference or workshop submission, with a title block, one figure and short references.",
-      "category": "Papers",
-      "tags": [
-        "extended abstract",
-        "two-page",
-        "workshop",
-        "conference",
-        "submission",
-        "two-column"
-      ],
-      "order": 23,
-      "preview": {
-        "path": "preview.png",
-        "size": 58837,
-        "sha256": "8adc5b9774a3565b59ee25ec3fa7bad9b0ba43b2b3b03c58b4700851d3de8dd9"
-      },
-      "files": [
-        {
-          "path": "lemmata.toml",
-          "size": 53,
-          "sha256": "be08c5e6defb604735f0cb0beb751c87ac48758b9908cc9d7d473ef0dab51a1a"
-        },
-        {
-          "path": "main.tex",
-          "size": 10303,
-          "sha256": "308f44f86e3e09377e1d71c869fd4bed3fd0fc0e51f5c6ac613f9dfa8e844279"
         },
         {
           "path": "refs.bib",
@@ -633,64 +586,101 @@
       ]
     },
     {
-      "id": "slides-classic",
-      "name": "Slides (classic)",
-      "description": "A Beamer talk in a plain 16:9 theme: columns, blocks, a TikZ diagram and a backup section.",
+      "id": "slides-pitch",
+      "name": "Startup pitch",
+      "description": "A dark 16:9 presentation deck with glowing accents, KPI cards, a traction chart, timeline and speaker notes.",
       "category": "Presentations",
       "tags": [
+        "slides",
+        "pitch",
+        "startup",
+        "dark",
+        "modern",
         "beamer",
-        "talk",
-        "tikz",
-        "default theme"
+        "keynote"
       ],
       "order": 41,
       "preview": {
         "path": "preview.png",
-        "size": 7902,
-        "sha256": "f0ad11192e49f494839f8006f316e89268b4a61ec69773d0a036bffa857bc5bd"
+        "size": 44523,
+        "sha256": "1ef24383d16ef977f1992392ed382209c117e0ada518e62d00cc0d6fc76d1c8b"
       },
       "files": [
         {
           "path": "lemmata.toml",
-          "size": 38,
-          "sha256": "0027451e76bd0302bf979050521be826167cdd6776a9f24ef4e8e2b703ba1c41"
+          "size": 51,
+          "sha256": "176610d2825a76bd1291561768a69f121346a150371bc9c63cc60ed8735e86ca"
         },
         {
           "path": "main.tex",
-          "size": 2999,
-          "sha256": "9542e376e63c8e8523484a77654088aea4ae7c9449a529e9447ab7f213f8cd93"
+          "size": 17134,
+          "sha256": "ace8fd2d41810e4f36f291e21e8fa0d3b825987e871b4d04141653fab6f7939e"
         }
       ]
     },
     {
-      "id": "slides-notes",
-      "name": "Slides with speaker notes",
-      "description": "Beamer slides with speaker notes beside each slide, for Lemmata's presenter view; one line turns them into plain slides to share.",
+      "id": "slides-editorial",
+      "name": "Editorial deck",
+      "description": "A warm Swiss-editorial 16:9 presentation pairing serif display titles with crisp sans body, geometric cover art and clean charts.",
       "category": "Presentations",
       "tags": [
-        "beamer",
         "slides",
-        "talk",
-        "speaker notes",
-        "presenter",
-        "presentation"
+        "editorial",
+        "minimal",
+        "modern",
+        "design",
+        "swiss",
+        "beamer"
       ],
       "order": 42,
       "preview": {
         "path": "preview.png",
-        "size": 6587,
-        "sha256": "72b8f952e048754186ac431621beabd73f542691de12dec3c95a340a9b2974f6"
+        "size": 17355,
+        "sha256": "6706388e481bb00087b5d0999c6f8045282ceac1b22165e407e98404ed6a8df0"
       },
       "files": [
         {
           "path": "lemmata.toml",
-          "size": 38,
-          "sha256": "0027451e76bd0302bf979050521be826167cdd6776a9f24ef4e8e2b703ba1c41"
+          "size": 51,
+          "sha256": "176610d2825a76bd1291561768a69f121346a150371bc9c63cc60ed8735e86ca"
         },
         {
           "path": "main.tex",
-          "size": 3689,
-          "sha256": "ffd5e45fc1aea4b6078c634e91b601d80daac85d0edb0662c189ef4c762e1671"
+          "size": 12699,
+          "sha256": "a3c2fcd63fd08ae30fa5eb35c27e24c34c9f99e9532eba5fec8d5ceed46e62bc"
+        }
+      ]
+    },
+    {
+      "id": "slides-scenic",
+      "name": "Visual & scenic",
+      "description": "An atmospheric 16:9 deck with full-bleed layered twilight background artwork, frosted overlay cards and easy custom photo support.",
+      "category": "Presentations",
+      "tags": [
+        "slides",
+        "visual",
+        "scenic",
+        "background",
+        "modern",
+        "keynote",
+        "beamer"
+      ],
+      "order": 43,
+      "preview": {
+        "path": "preview.png",
+        "size": 36361,
+        "sha256": "d4b766c3c8d824da15262650a77d58d6044ba4eecf7dce4899e02c47b84d6c24"
+      },
+      "files": [
+        {
+          "path": "lemmata.toml",
+          "size": 51,
+          "sha256": "176610d2825a76bd1291561768a69f121346a150371bc9c63cc60ed8735e86ca"
+        },
+        {
+          "path": "main.tex",
+          "size": 16963,
+          "sha256": "3192e1909feb55f355340f1760db7281d5e7fce1d4c2c53bbf9dc4d5eccab48f"
         }
       ]
     },
@@ -791,39 +781,6 @@
       ]
     },
     {
-      "id": "syllabus",
-      "name": "Course syllabus",
-      "description": "A course syllabus with an info block, learning outcomes, weekly schedule, assessment weights, policies and office hours, built from tables that are easy to edit.",
-      "category": "School",
-      "tags": [
-        "syllabus",
-        "course",
-        "schedule",
-        "assessment",
-        "policies",
-        "office hours",
-        "tabularx"
-      ],
-      "order": 34,
-      "preview": {
-        "path": "preview.png",
-        "size": 39613,
-        "sha256": "0b0b3344e85afb872f80663a6a287f2d856405a872a60e0584e866a5f6a9582c"
-      },
-      "files": [
-        {
-          "path": "lemmata.toml",
-          "size": 38,
-          "sha256": "0027451e76bd0302bf979050521be826167cdd6776a9f24ef4e8e2b703ba1c41"
-        },
-        {
-          "path": "main.tex",
-          "size": 8087,
-          "sha256": "cd4463bb9aca925f3a6d01df6b0cc11049c7cab8d07d7f91424397e730a5de95"
-        }
-      ]
-    },
-    {
       "id": "cheat-sheet",
       "name": "Cheat sheet",
       "description": "A landscape A4 reference card in three columns with boxed sections and small type, for exam formula sheets and quick-reference cards.",
@@ -853,62 +810,6 @@
           "path": "main.tex",
           "size": 6236,
           "sha256": "f80dc760fe51d97e9f265fb45ce73b7a1572a93ca7f55042b1c72aa584c863e0"
-        }
-      ]
-    },
-    {
-      "id": "thesis-full",
-      "name": "Thesis with front matter",
-      "description": "A thesis with title page, declaration, abstract, acknowledgements, lists of figures and tables, and appendix.",
-      "category": "Theses & reports",
-      "tags": [
-        "thesis",
-        "dissertation",
-        "abstract",
-        "declaration",
-        "front matter"
-      ],
-      "order": 11,
-      "preview": {
-        "path": "preview.png",
-        "size": 7575,
-        "sha256": "34db23bd0ec23248840ef1563d01347268b603551b57af63615ac69dccb8a451"
-      },
-      "files": [
-        {
-          "path": "chapters/appendix.tex",
-          "size": 125,
-          "sha256": "b96a216268d347bed88f4a66405ef0cc1855e031af514567542527199245b4e4"
-        },
-        {
-          "path": "chapters/conclusion.tex",
-          "size": 250,
-          "sha256": "982a8c3347a42f28432a6e171eab04ecf588a7089e85f855d675b2aa89f43232"
-        },
-        {
-          "path": "chapters/introduction.tex",
-          "size": 581,
-          "sha256": "c87fe41c7d9fe1e72a9ecdfb0e55a594b1e9aa9f7932d7f857a6ede3388b881d"
-        },
-        {
-          "path": "chapters/method.tex",
-          "size": 526,
-          "sha256": "03cc8a77594d80397f782b0f6ec6ff35fb4113ccadcaeebe78fbb47361d61818"
-        },
-        {
-          "path": "lemmata.toml",
-          "size": 52,
-          "sha256": "2078c4a41806349828b999dd90ad6a0568679f0f594ad22b7cb1bab71aead409"
-        },
-        {
-          "path": "main.tex",
-          "size": 2371,
-          "sha256": "a7a0269417bbe4308c5a52807dd34a601efe8b8c46fbce17e36776f4d8b1fd47"
-        },
-        {
-          "path": "refs.bib",
-          "size": 182,
-          "sha256": "4a5c46740579a70a027b41949663c2fd283145cfc47ed4661125b0781fa8974c"
         }
       ]
     },

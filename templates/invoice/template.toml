@@ -1,0 +1,5 @@
+name = "Invoice"
+description = "A clean modern invoice with sender and client blocks, itemized table, tax summary box and payment details."
+order = 54
+category = "Letters & CV"
+tags = ["invoice", "billing", "freelance", "business", "quote", "finance"]

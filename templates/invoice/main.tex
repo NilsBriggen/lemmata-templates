@@ -1,0 +1,143 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault,lf,t]{FiraSans}
+\usepackage{microtype}
+\usepackage[a4paper,top=1.8cm,bottom=1.8cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ── Palette ─────────────────────────────────────────────────────────────────
+\definecolor{ink}{HTML}{111827}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{soft}{HTML}{F3F5F8}
+\definecolor{line}{HTML}{E2E8F0}
+\definecolor{accent}{HTML}{1D4ED8}
+\definecolor{accentsoft}{HTML}{EFF6FF}
+
+% ── Invoice metadata (edit once here) ───────────────────────────────────────
+\newcommand{\invoicenumber}{INV-2026-042}
+\newcommand{\issuedate}{15 October 2026}
+\newcommand{\duedate}{14 November 2026}
+\newcommand{\currency}{CHF}
+
+\begin{document}
+
+% Crisp top accent bar across the page edge.
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[accent] (current page.north west) rectangle ([yshift=-5pt]current page.north east);
+\end{tikzpicture}
+
+% ── Header: Sender + INVOICE mark ───────────────────────────────────────────
+\begin{minipage}[t]{0.56\textwidth}
+  {\Large\bfseries\color{ink}Studio Meridian GmbH\par}\vspace{3pt}
+  {\small\color{muted}%
+    Bahnhofstrasse 42, 8001 Zurich, Switzerland\par
+    billing@meridian.example \quad\textperiodcentered\quad +41 44 000 00 00\par
+    UID / VAT: CHE-123.456.789 MWST\par}
+\end{minipage}%
+\hfill%
+\begin{minipage}[t]{0.40\textwidth}
+  \raggedleft
+  {\fontsize{24}{26}\selectfont\bfseries\color{accent}INVOICE\par}\vspace{4pt}
+  {\small\bfseries\color{ink}\invoicenumber\par}
+\end{minipage}
+
+\vspace{0.85cm}
+
+% ── Bill-To + Key Dates strip ───────────────────────────────────────────────
+\begin{tcolorbox}[enhanced,colback=soft,colframe=line,boxrule=0.6pt,arc=5pt,left=12pt,right=12pt,top=10pt,bottom=10pt]
+  \begin{minipage}[t]{0.52\linewidth}
+    \vspace{0pt}
+    {\scriptsize\bfseries\color{muted}BILL TO\par}\vspace{4pt}
+    {\small\bfseries\color{ink}Northstar Labs AG\par}
+    {\small\color{muted}%
+      Attn: Accounts Payable\par
+      Technoparkstrasse 1\par
+      8005 Zurich, Switzerland\par}
+  \end{minipage}%
+  \hfill%
+  \begin{minipage}[t]{0.44\linewidth}
+    \vspace{0pt}
+    \renewcommand{\arraystretch}{1.35}
+    \small
+    \begin{tabular*}{\linewidth}[t]{@{\extracolsep{\fill}}lr@{}}
+      \color{muted}Invoice number & \textbf{\color{ink}\invoicenumber} \\
+      \color{muted}Issue date     & \color{ink}\issuedate \\
+      \color{muted}Due date       & \textbf{\color{accent}\duedate} \\
+      \color{muted}Payment terms  & \color{ink}Net 30 days \\
+    \end{tabular*}
+  \end{minipage}
+\end{tcolorbox}
+
+\vspace{0.8cm}
+
+% ── Itemized deliverables table ─────────────────────────────────────────────
+{\scriptsize\bfseries\color{muted}SERVICES \& DELIVERABLES\par}\vspace{0.3cm}
+
+\renewcommand{\arraystretch}{1.55}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+  \toprule[0.8pt]
+  \multicolumn{1}{@{}l}{\color{muted}\footnotesize\textbf{DESCRIPTION}} &
+  \color{muted}\footnotesize\textbf{QTY / HRS} &
+  \color{muted}\footnotesize\textbf{RATE (\currency)} &
+  \color{muted}\footnotesize\textbf{AMOUNT (\currency)} \\
+  \midrule
+  \textbf{\color{ink}Product Architecture \& Design System}\par
+  {\footnotesize\color{muted}Component audit, typography tokens and interactive prototype.}
+  & 24.0\,h & 165.00 & \textbf{3,960.00} \\
+  \textbf{\color{ink}Desktop UI Implementation}\par
+  {\footnotesize\color{muted}Navigation palette, responsive status bar and snapshot test suite.}
+  & 32.0\,h & 165.00 & \textbf{5,280.00} \\
+  \textbf{\color{ink}Performance Profiling \& Handoff}\par
+  {\footnotesize\color{muted}Frame-time benchmarking, documentation and team walkthrough.}
+  & 8.0\,h & 165.00 & \textbf{1,320.00} \\
+  \bottomrule[0.8pt]
+\end{tabularx}
+
+\vspace{0.6cm}
+
+% ── Totals block ────────────────────────────────────────────────────────────
+\hfill%
+\begin{minipage}{0.44\textwidth}
+  \renewcommand{\arraystretch}{1.45}
+  \small
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+    \color{muted}Subtotal & \color{ink}10,560.00 \\
+    \color{muted}VAT (8.1\%) & \color{ink}855.36 \\
+  \end{tabular*}
+  \vspace{0.25cm}
+  \begin{tcolorbox}[enhanced,colback=accentsoft,colframe=accent!35!white,boxrule=0.8pt,arc=5pt,left=10pt,right=10pt,top=7pt,bottom=7pt]
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+      \textbf{\color{accent}Total due} & \large\textbf{\color{ink}\currency\ 11,415.36} \\
+    \end{tabular*}
+  \end{tcolorbox}
+\end{minipage}
+
+\vfill
+
+% ── Payment details footer ──────────────────────────────────────────────────
+{\color{line}\hrule height 0.6pt}\vspace{0.45cm}
+\begin{minipage}[t]{0.55\textwidth}
+  {\scriptsize\bfseries\color{muted}PAYMENT DETAILS\par}\vspace{4pt}
+  {\footnotesize\color{ink}%
+    \textbf{Bank:} Helvetia Kantonalbank, Zurich\par
+    \textbf{IBAN:} CH93 0076 2011 6238 5295 7\par
+    \textbf{BIC / SWIFT:} ZKBKCHZZ80A\par
+    \textbf{Reference:} \invoicenumber\par}
+\end{minipage}%
+\hfill%
+\begin{minipage}[t]{0.40\textwidth}
+  {\scriptsize\bfseries\color{muted}NOTES\par}\vspace{4pt}
+  {\footnotesize\color{muted}%
+    Please include \textbf{\color{ink}\invoicenumber} in the transfer reference.
+    Thank you for your business — reach out anytime if you have questions about this invoice.\par}
+\end{minipage}
+
+\end{document}

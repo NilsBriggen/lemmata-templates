@@ -90,3 +90,7 @@ listings
 listingsutf8
 xltabular
 ltablex
+# Modern sans-serif fonts and table colors for presentations, modern resume and invoice
+fira
+plex
+colortbl

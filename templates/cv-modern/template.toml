@@ -1,0 +1,5 @@
+name = "Modern resume"
+description = "A clean one-page two-column resume with a tinted sidebar, skill pills, experience entries and project highlights."
+order = 50
+category = "Letters & CV"
+tags = ["cv", "resume", "modern", "two-column", "sidebar", "industry", "tech"]

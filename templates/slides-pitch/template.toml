@@ -1,0 +1,5 @@
+name = "Startup pitch"
+description = "A dark 16:9 presentation deck with glowing accents, KPI cards, a traction chart, timeline and speaker notes."
+order = 41
+category = "Presentations"
+tags = ["slides", "pitch", "startup", "dark", "modern", "beamer", "keynote"]

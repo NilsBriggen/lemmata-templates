@@ -1,0 +1,338 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault,lf]{FiraSans}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,shadings,fadings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+
+% True radial transparency fade for soft sun/horizon glow (no hard circle edge).
+\tikzfading[name=sunhalo, inner color=transparent!0, outer color=transparent!100]
+
+% ── Atmospheric palette ─────────────────────────────────────────────────────
+\definecolor{skytop}{HTML}{0B1D2C}
+\definecolor{skymid}{HTML}{16425B}
+\definecolor{horizon}{HTML}{E08E55}
+\definecolor{ridge1}{HTML}{1E3A4C}
+\definecolor{ridge2}{HTML}{132A3A}
+\definecolor{ridge3}{HTML}{0A1824}
+\definecolor{canvas}{HTML}{F8FAFB}
+\definecolor{ink}{HTML}{0F172A}
+\definecolor{muted}{HTML}{526373}
+\definecolor{teal}{HTML}{0E7490}
+\definecolor{warm}{HTML}{D97736}
+\definecolor{mist}{HTML}{E6EEF2}
+
+% ── Full-bleed atmospheric background artwork ───────────────────────────────
+% Want your own background photograph instead of the built-in vector scene?
+% Put photo.jpg beside main.tex and uncomment the next two lines:
+% \newcommand{\scenicbackdrop}[2]{%
+%   \node[inner sep=0] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{photo.jpg}};}
+% Default: crisp full-bleed twilight fjord / alpine-dusk landscape in pure vector TikZ.
+\newcommand{\scenicbackdrop}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    % Multi-stop twilight sky
+    \shade[top color=skytop,middle color=skymid,bottom color=horizon!85!skymid]
+      (current page.south west) rectangle (current page.north east);
+    % Soft glowing sun/horizon halo (smooth radial fade + subtle warm sun core)
+    \fill[horizon!70!white,opacity=0.55,path fading=sunhalo]
+      ([xshift=3.4cm,yshift=2.9cm]current page.south) circle (4.6cm);
+    \fill[white,opacity=0.22,path fading=sunhalo]
+      ([xshift=3.4cm,yshift=2.9cm]current page.south) circle (2.2cm);
+    % Delicate atmospheric contour rings in the upper sky
+    \begin{scope}[opacity=0.10,white]
+      \draw[line width=0.55pt] ([xshift=3.4cm,yshift=2.9cm]current page.south) circle (4.2cm);
+      \draw[line width=0.45pt] ([xshift=3.4cm,yshift=2.9cm]current page.south) circle (6.0cm);
+      \draw[line width=0.4pt] ([xshift=3.4cm,yshift=2.9cm]current page.south) circle (7.9cm);
+    \end{scope}
+    % Distant misty ridge
+    \fill[ridge1,opacity=0.78]
+      (current page.south west)
+      -- ([yshift=2.8cm]current page.south west)
+      .. controls ([xshift=2.8cm,yshift=3.9cm]current page.south west)
+               and ([xshift=5.2cm,yshift=2.7cm]current page.south west)
+      .. ([xshift=7.8cm,yshift=3.5cm]current page.south west)
+      .. controls ([xshift=10.5cm,yshift=4.3cm]current page.south west)
+               and ([xshift=13.2cm,yshift=3.0cm]current page.south west)
+      .. ([yshift=3.7cm]current page.south east)
+      -- (current page.south east) -- cycle;
+    % Mid-ground ridge
+    \fill[ridge2,opacity=0.90]
+      (current page.south west)
+      -- ([yshift=2.0cm]current page.south west)
+      .. controls ([xshift=3.4cm,yshift=2.9cm]current page.south west)
+               and ([xshift=6.5cm,yshift=1.4cm]current page.south west)
+      .. ([xshift=10.2cm,yshift=2.7cm]current page.south west)
+      .. controls ([xshift=12.6cm,yshift=3.4cm]current page.south west)
+               and ([xshift=14.4cm,yshift=2.2cm]current page.south west)
+      .. ([yshift=2.3cm]current page.south east)
+      -- (current page.south east) -- cycle;
+    % Foreground deep ridge
+    \fill[ridge3]
+      (current page.south west)
+      -- ([yshift=1.25cm]current page.south west)
+      .. controls ([xshift=4.2cm,yshift=1.95cm]current page.south west)
+               and ([xshift=8.4cm,yshift=0.75cm]current page.south west)
+      .. ([xshift=12.4cm,yshift=1.65cm]current page.south west)
+      .. controls ([xshift=14.2cm,yshift=2.0cm]current page.south west)
+               and ([xshift=15.2cm,yshift=1.4cm]current page.south west)
+      .. ([yshift=1.35cm]current page.south east)
+      -- (current page.south east) -- cycle;
+  \end{tikzpicture}%
+}
+
+% ── Theme setup ─────────────────────────────────────────────────────────────
+\usetheme{default}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=canvas}
+\setbeamercolor{normal text}{fg=ink,bg=canvas}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamertemplate{itemize items}{\raisebox{0.15ex}{\tikz\fill[teal] (0,0) circle (2.1pt);}}
+
+% Clean light content header with subtle twilight accent bar across the very top edge.
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[canvas] (current page.south west) rectangle (current page.north east);
+    \shade[left color=skytop,middle color=teal,right color=warm]
+      (current page.north west) rectangle ([yshift=-3.2pt]current page.north east);
+  \end{tikzpicture}%
+}
+
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.55cm}%
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=0.85cm,rightskip=0.85cm]{frametitle}%
+    {\Large\bfseries\color{ink}\insertframetitle\par}%
+    \ifx\insertframesubtitle\@empty\else%
+      \vspace{0.08cm}{\small\color{muted}\insertframesubtitle\par}%
+    \fi%
+  \end{beamercolorbox}%
+  \vspace{0.15cm}%
+}
+
+\setbeamertemplate{footline}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=west,font=\scriptsize,text=muted]
+      at ([xshift=0.85cm,yshift=0.36cm]current page.south west)
+      {\insertshorttitle};
+    \node[anchor=east,font=\scriptsize\bfseries,text=muted]
+      at ([xshift=-0.85cm,yshift=0.36cm]current page.south east)
+      {\insertframenumber\ /\ \inserttotalframenumber};
+  \end{tikzpicture}%
+}
+
+\newtcolorbox{frostcard}{%
+  enhanced, colback=white, opacityback=0.88, colframe=white, opacityframe=0.6,
+  boxrule=1pt, arc=8pt, left=16pt, right=16pt, top=14pt, bottom=14pt,
+  fontupper={\raggedright\hyphenpenalty=10000}
+}
+
+\newtcolorbox{softcard}[1][teal]{%
+  enhanced, colback=white, colframe=mist, boxrule=0.8pt, arc=6pt,
+  left=12pt, right=12pt, top=11pt, bottom=11pt,
+  borderline west={2.6pt}{0pt}{#1},
+  fontupper={\raggedright}
+}
+
+% ── Deck metadata ───────────────────────────────────────────────────────────
+\title[Alpine Energy Outlook]{Mapping Clean Grid Transitions}
+\subtitle{How seasonal hydro and distributed storage reshape European power}
+\author{Nadia Meyer}
+\institute{Horizon Climate Initiative}
+\date{Autumn Forum \textperiodcentered\ 2026}
+
+\begin{document}
+
+% ── 1. Full-Bleed Scenic Cover ──────────────────────────────────────────────
+\begin{frame}[plain]
+  \scenicbackdrop
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north west,fill=white,fill opacity=0.14,text opacity=1,
+          draw=white,draw opacity=0.28,rounded corners=5pt,
+          inner xsep=9pt,inner ysep=3.5pt,font=\scriptsize\bfseries,text=white]
+      at ([xshift=0.95cm,yshift=-1.05cm]current page.north west)
+      {KEYNOTE \textperiodcentered\ AUTUMN FORUM 2026};
+    \node[anchor=west,text width=12.6cm,align=left]
+      at ([xshift=0.95cm,yshift=0.85cm]current page.west) {%
+        \raggedright\hyphenpenalty=10000
+        {\fontsize{29}{34}\selectfont\bfseries\color{white}\inserttitle\par}\vspace{0.32cm}%
+        {\large\color{mist}\insertsubtitle\par}%
+      };
+    \node[anchor=south west,font=\small,text=mist]
+      at ([xshift=0.95cm,yshift=0.55cm]current page.south west)
+      {\textbf{\color{white}\insertauthor}\quad\textperiodcentered\quad\insertinstitute};
+  \end{tikzpicture}
+  \note{Welcome everyone. Keep the opening visual—let the audience take in the title while framing the core question.}
+\end{frame}
+
+% ── 2. Full-Bleed Atmospheric Section Divider ───────────────────────────────
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \shade[left color=skytop,right color=skymid]
+      (current page.south west) rectangle (current page.north east);
+    \fill[warm,opacity=0.35,path fading=sunhalo]
+      ([xshift=-2.2cm,yshift=-0.5cm]current page.east) circle (6.0cm);
+    \node[anchor=east,font=\fontsize{120}{120}\selectfont\bfseries,text=white,opacity=0.10]
+      at ([xshift=-1.0cm,yshift=0cm]current page.east) {01};
+    \fill[warm] ([xshift=0.95cm,yshift=0.95cm]current page.west)
+      rectangle ([xshift=2.0cm,yshift=0.87cm]current page.west);
+    \node[anchor=west,text width=10.5cm,align=left]
+      at ([xshift=0.95cm,yshift=-0.25cm]current page.west) {%
+        \raggedright\hyphenpenalty=10000
+        {\scriptsize\bfseries\color{warm}PART ONE\par}\vspace{0.25cm}%
+        {\fontsize{26}{30}\selectfont\bfseries\color{white}Why winter storage decides the pace of decarbonisation\par}%
+      };
+  \end{tikzpicture}
+  \note{Transition smoothly from context into the first main chapter.}
+\end{frame}
+
+% ── 3. Split Image + Clean Story Slide ──────────────────────────────────────
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[canvas] (current page.south west) rectangle (current page.north east);
+    % Left 43% visual panel (replace with \includegraphics for your own photo)
+    \begin{scope}
+      \clip (current page.south west) rectangle ([xshift=6.8cm]current page.north west);
+      \shade[top color=skytop,middle color=skymid,bottom color=horizon!80!skymid]
+        (current page.south west) rectangle ([xshift=6.8cm]current page.north west);
+      \fill[horizon!75!white,opacity=0.55,path fading=sunhalo]
+        ([xshift=3.6cm,yshift=3.0cm]current page.south west) circle (3.4cm);
+      \fill[ridge2,opacity=0.88]
+        (current page.south west) -- ([yshift=2.4cm]current page.south west)
+        .. controls ([xshift=2.4cm,yshift=3.4cm]current page.south west)
+                 and ([xshift=4.6cm,yshift=2.0cm]current page.south west)
+        .. ([xshift=6.8cm,yshift=3.1cm]current page.south west)
+        -- ([xshift=6.8cm]current page.south west) -- cycle;
+      \fill[ridge3]
+        (current page.south west) -- ([yshift=1.4cm]current page.south west)
+        .. controls ([xshift=3.2cm,yshift=2.1cm]current page.south west)
+                 and ([xshift=5.0cm,yshift=1.1cm]current page.south west)
+        .. ([xshift=6.8cm,yshift=1.7cm]current page.south west)
+        -- ([xshift=6.8cm]current page.south west) -- cycle;
+    \end{scope}
+    \node[anchor=south west,font=\scriptsize,text=mist]
+      at ([xshift=0.65cm,yshift=0.45cm]current page.south west)
+      {Alpine reservoir network \textperiodcentered\ 2,100\,m elevation};
+  \end{tikzpicture}
+
+  \hspace*{6.6cm}%
+  \begin{minipage}{0.51\textwidth}
+    \raggedright\hyphenpenalty=10000
+    {\scriptsize\bfseries\color{teal}CONTEXT\par}\vspace{0.2cm}
+    {\Large\bfseries\color{ink}Supply peaks in summer; demand peaks in January.\par}
+    \vspace{0.4cm}
+    \begin{itemize}\setlength{\itemsep}{9pt}
+      \item \textbf{Solar surplus} now exceeds midday demand on 140+ days a year.
+      \item \textbf{Pumped hydro} acts as a continental battery with 80\% round-trip efficiency.
+      \item \textbf{Smart interconnects} cut peak balancing costs across borders.
+    \end{itemize}
+  \end{minipage}
+  \note{Point out the seasonal mismatch: this visual split works great with a real site photo too.}
+\end{frame}
+
+% ── 4. Frosted Glass Highlight over Scenic Backdrop ─────────────────────────
+\begin{frame}[plain]
+  \scenicbackdrop
+  \centering
+  \begin{minipage}{0.76\textwidth}
+    \begin{frostcard}
+      {\scriptsize\bfseries\color{warm}KEY INSIGHT\par}\vspace{0.25cm}
+      {\fontsize{19}{25}\selectfont\bfseries\color{ink}%
+        Pairing just 12\,GWh of distributed battery storage with existing hydro reservoirs eliminates 68\% of winter gas peaker hours.\par}
+      \vspace{0.35cm}
+      {\small\color{muted}Modelled across 2026--2035 hourly load traces for Central Europe.}
+    \end{frostcard}
+  \end{minipage}
+  \note{Use frosted overlay slides sparingly—once or twice per deck—for your single most important takeaway.}
+\end{frame}
+
+% ── 5. Spacious Two-Card Content Slide ──────────────────────────────────────
+\begin{frame}{Two levers that unlock the next decade}{Combining grid-scale reservoirs with local flexibility}
+  \vspace{0.2cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{softcard}[teal]
+        {\small\bfseries\color{teal}Seasonal Reservoirs\par}\vspace{0.2cm}
+        {\normalsize\bfseries High-altitude hydro storage\par}\vspace{0.25cm}
+        {\small\color{muted}Stores multi-week energy across seasons with minimal self-discharge and 50-year asset lifetimes.}
+        \vspace{0.35cm}\par
+        {\footnotesize\bfseries\color{ink}Best for:\quad\color{muted}multi-week winter lulls}
+      \end{softcard}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{softcard}[warm]
+        {\small\bfseries\color{warm}Distributed Batteries\par}\vspace{0.2cm}
+        {\normalsize\bfseries Millisecond grid response\par}\vspace{0.25cm}
+        {\small\color{muted}Absorbs midday solar spikes locally and stabilises frequency before transmission lines congest.}
+        \vspace{0.35cm}\par
+        {\footnotesize\bfseries\color{ink}Best for:\quad\color{muted}daily solar cycling}
+      \end{softcard}
+    \end{column}
+  \end{columns}
+  \note{Contrast the timescales: seconds-to-hours on the right, weeks-to-months on the left.}
+\end{frame}
+
+% ── 6. Visual Chart Slide ───────────────────────────────────────────────────
+\begin{frame}{Projected clean-share trajectory}{Combined hydro + storage lifts winter clean power past 85\%}
+  \vspace{0.15cm}
+  \begin{columns}[c,totalwidth=\textwidth]
+    \begin{column}{0.61\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[
+          width=0.95\linewidth, height=4.7cm,
+          axis lines=left,
+          axis line style={mist},
+          tick label style={font=\scriptsize,text=muted},
+          ymajorgrids=true, grid style={mist,dashed},
+          ymin=40, ymax=100,
+          ylabel={\scriptsize Clean generation (\%)},
+          ylabel style={text=muted},
+          xtick={2024,2026,2028,2030,2032},
+          xticklabels={2024,2026,2028,2030,2032},
+          legend pos=south east,
+          legend style={draw=mist,fill=white,font=\scriptsize}
+        ]
+          \addplot[smooth,line width=2pt,color=teal,mark=*,mark size=2pt] coordinates {
+            (2024,54) (2026,64) (2028,74) (2030,83) (2032,89)
+          };
+          \addlegendentry{With storage}
+          \addplot[smooth,line width=1.6pt,dashed,color=warm,mark=square*,mark size=1.8pt] coordinates {
+            (2024,54) (2026,58) (2028,63) (2030,67) (2032,70)
+          };
+          \addlegendentry{Baseline}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \begin{softcard}[teal]
+        {\fontsize{28}{30}\selectfont\bfseries\color{teal}+19\,pp\par}\vspace{4pt}
+        {\small\bfseries Higher clean share by 2032\par}\vspace{6pt}
+        {\footnotesize\color{muted}Driven primarily by avoided curtailment during spring and autumn shoulder months.}
+      \end{softcard}
+    \end{column}
+  \end{columns}
+  \note{Point out that the gap widens fastest after 2028 as curtailment would otherwise grow.}
+\end{frame}
+
+% ── 7. Full-Bleed Scenic Closing ────────────────────────────────────────────
+\begin{frame}[plain]
+  \scenicbackdrop
+  \centering
+  \vspace*{0.4cm}
+  {\fontsize{30}{34}\selectfont\bfseries\color{white}Thank you.\par}
+  \vspace{0.3cm}
+  {\large\color{mist}Full dataset and interactive maps are open source.\par}
+  \vspace{0.9cm}
+  \begin{tikzpicture}
+    \node[fill=white,fill opacity=0.14,text opacity=1,
+          draw=white,draw opacity=0.30,rounded corners=6pt,
+          inner xsep=18pt,inner ysep=8pt,font=\small,text=white]
+      {\textbf{nadia@horizon.example}\quad\textperiodcentered\quad\textbf{horizon.example/grid}};
+  \end{tikzpicture}
+  \note{Wrap up calmly and open the floor for discussion.}
+\end{frame}
+
+\end{document}

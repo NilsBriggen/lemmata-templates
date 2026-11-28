@@ -1,0 +1,149 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault]{plex-sans}
+\usepackage{microtype}
+\usepackage[a4paper,top=1.3cm,bottom=1.3cm,left=1.1cm,right=1.4cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ── Palette ─────────────────────────────────────────────────────────────────
+\definecolor{sidebarbg}{HTML}{F2F5F8}
+\definecolor{sidebaredge}{HTML}{DCE3EC}
+\definecolor{ink}{HTML}{141A23}
+\definecolor{muted}{HTML}{556375}
+\definecolor{accent}{HTML}{1D5FA7}
+\definecolor{pillbg}{HTML}{E5EEF8}
+
+% Full-bleed left sidebar background (drawn cleanly behind the two columns).
+\newcommand{\drawsidebar}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[sidebarbg] (current page.north west) rectangle ([xshift=6.55cm]current page.south west);
+    \draw[sidebaredge,line width=0.6pt]
+      ([xshift=6.55cm]current page.north west) -- ([xshift=6.55cm]current page.south west);
+    \fill[accent] (current page.north west) rectangle ([xshift=6.55cm,yshift=-4pt]current page.north west);
+  \end{tikzpicture}%
+}
+
+% ── Section & entry helpers ─────────────────────────────────────────────────
+\newcommand{\sidehead}[1]{%
+  \par\vspace{1.15em}%
+  {\scriptsize\bfseries\color{accent}\MakeUppercase{#1}\par}%
+  \vspace{0.35em}%
+}
+
+\newcommand{\mainhead}[1]{%
+  \par\vspace{1.15em}%
+  {\small\bfseries\color{accent}\MakeUppercase{#1}\par}%
+  \vspace{0.25em}{\color{sidebaredge}\hrule height 0.6pt}\vspace{0.55em}%
+}
+
+\newcommand{\skill}[1]{%
+  \tikz[baseline=(s.base)]\node[
+    fill=pillbg, rounded corners=3pt, inner xsep=5.5pt, inner ysep=2.2pt,
+    font=\scriptsize\bfseries, text=accent
+  ] (s) {#1};\,\allowbreak%
+}
+
+\newcommand{\role}[4]{%
+  % \role{Title}{Company & Location}{Dates}{Bullet list}
+  \textbf{\color{ink}#1}\hfill{\footnotesize\color{muted}#3}\par
+  {\small\color{accent}#2}\par\vspace{0.25em}
+  \begin{itemize}[leftmargin=1.1em,itemsep=2pt,topsep=0pt,parsep=0pt,label={\color{accent}\tiny\textbullet}]
+    \small\color{ink}#4
+  \end{itemize}\vspace{0.65em}%
+}
+
+\newcommand{\project}[3]{%
+  % \project{Name}{Tech / Link}{One-line description}
+  \textbf{\color{ink}#1}\hfill{\footnotesize\color{muted}#2}\par
+  {\small\color{muted}#3}\par\vspace{0.55em}%
+}
+
+\begin{document}
+\drawsidebar
+
+% ── Left sidebar (5.1 cm text width inside the 6.55 cm tinted column) ───────
+\begin{minipage}[t]{5.05cm}
+  \vspace{0pt}
+  {\fontsize{19}{22}\selectfont\bfseries\color{ink}Maya\\Keller\par}
+  \vspace{0.25em}
+  {\small\bfseries\color{accent}Senior Software Engineer\par}
+
+  \sidehead{Contact}
+  {\footnotesize\color{ink}%
+    Zurich, Switzerland\par\vspace{3pt}
+    \href{mailto:maya.keller@example.com}{maya.keller@example.com}\par\vspace{3pt}
+    +41 79 000 00 00\par\vspace{3pt}
+    \href{https://github.com/mayakeller}{github.com/mayakeller}\par\vspace{3pt}
+    \href{https://mayakeller.example}{mayakeller.example}\par}
+
+  \sidehead{Skills}
+  \raggedright
+  \skill{Rust}\skill{TypeScript}\skill{Python}\skill{SQL}\skill{PostgreSQL}\skill{Distributed Systems}\skill{WebGPU}\skill{Linux}\skill{Docker}\skill{CI/CD}\par
+
+  \sidehead{Education}
+  {\footnotesize
+    \textbf{\color{ink}MSc Computer Science}\par
+    {\color{muted}ETH Zurich \textperiodcentered\ 2018--2020}\par
+    {\color{muted}Thesis on low-latency consensus}\par\vspace{0.6em}
+    \textbf{\color{ink}BSc Computer Science}\par
+    {\color{muted}University of Bern \textperiodcentered\ 2015--2018}\par}
+
+  \sidehead{Languages}
+  {\footnotesize
+    \textbf{\color{ink}German} \hfill {\color{muted}Native}\par\vspace{2pt}
+    \textbf{\color{ink}English} \hfill {\color{muted}Fluent (C2)}\par\vspace{2pt}
+    \textbf{\color{ink}French} \hfill {\color{muted}Working (B2)}\par}
+
+  \sidehead{Awards}
+  {\footnotesize
+    \textbf{\color{ink}Best Systems Demo}\par
+    {\color{muted}EuroSys Workshop, 2023}\par}
+\end{minipage}%
+\hfill%
+% ── Right main column ───────────────────────────────────────────────────────
+\begin{minipage}[t]{12.4cm}
+  \vspace{0pt}
+  {\small\color{muted}%
+    Systems engineer with six years of experience designing fast, reliable developer tools and
+    high-throughput backend services. Focused on clear architecture, measurable latency wins,
+    and mentoring small product-minded teams.\par}
+
+  \mainhead{Experience}
+
+  \role{Staff Software Engineer}{Helvetia Cloud Systems \textperiodcentered\ Zurich}{2023 -- Present}{%
+    \item Architected a multi-region storage router in Rust handling 180k req/s at 1.4\,ms p99 latency.
+    \item Cut CI build times from 22 minutes to 4 minutes by introducing incremental remote caching.
+    \item Led a team of five engineers through SOC 2 readiness and zero-downtime database migrations.
+  }
+
+  \role{Software Engineer}{Nordic Analytics \textperiodcentered\ Zurich}{2020 -- 2023}{%
+    \item Built the real-time query editor and visual profiler used daily by 45,000 data engineers.
+    \item Reduced memory usage of the streaming ingestion pipeline by 62\% through zero-copy parsing.
+    \item Designed the public TypeScript SDK and documentation suite, tripling self-serve onboarding.
+  }
+
+  \role{Research Assistant}{Systems Group, ETH Zurich}{2019 -- 2020}{%
+    \item Implemented deterministic fault-injection harnesses for replicated state machines in Rust.
+    \item Co-authored two peer-reviewed workshop papers and taught undergraduate OS labs.
+  }
+
+  \mainhead{Selected Projects}
+
+  \project{TraceLens}{Rust \textperiodcentered\ Open Source (2.4k stars)}{%
+    Native desktop viewer for multi-gigabyte OpenTelemetry traces with 120\,fps GPU flamegraphs.}
+
+  \project{TinySync}{Rust \textperiodcentered\ TypeScript}{%
+    Local-first CRDT sync engine for offline desktop apps with end-to-end encrypted snapshots.}
+
+  \mainhead{Speaking \& Community}
+  {\small\color{ink}%
+    \textbf{RustZurich Meetup} -- Organizer \& speaker (2022--Present)\par\vspace{2pt}
+    \textbf{Systems Conf 2024} -- \emph{Zero-copy pipelines without losing readability}\par}
+\end{minipage}
+
+\end{document}

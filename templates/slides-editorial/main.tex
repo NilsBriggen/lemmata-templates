@@ -1,0 +1,260 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage[sfdefault,lf]{FiraSans}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+
+% ── Warm editorial palette ──────────────────────────────────────────────────
+\definecolor{paper}{HTML}{FAF7F2}
+\definecolor{stone}{HTML}{EFEAE1}
+\definecolor{rulecol}{HTML}{DDD5C8}
+\definecolor{ink}{HTML}{1C1917}
+\definecolor{muted}{HTML}{6B645C}
+\definecolor{terra}{HTML}{C84B31}
+\definecolor{forest}{HTML}{264653}
+
+% Editorial serif helper for display titles and pull-quotes.
+\newcommand{\displayfont}{\rmfamily}
+
+% ── Theme setup ─────────────────────────────────────────────────────────────
+\usetheme{default}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{structure}{fg=terra}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamertemplate{itemize items}{\textcolor{terra}{\rule[0.35ex]{4pt}{1.4pt}}}
+
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.55cm}%
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=0.95cm,rightskip=0.95cm]{frametitle}%
+    \ifx\insertframesubtitle\@empty\else%
+      {\scriptsize\bfseries\color{terra}\MakeUppercase{\insertframesubtitle}\par}\vspace{0.12cm}%
+    \fi%
+    {\displayfont\fontsize{21}{24}\selectfont\bfseries\color{ink}\insertframetitle\par}%
+  \end{beamercolorbox}%
+  \vspace{0.1cm}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[rulecol,line width=0.6pt]
+      ([xshift=0.95cm,yshift=-0.05cm]current page.north west |- 0,0) --
+      ([xshift=-0.95cm,yshift=-0.05cm]current page.north east |- 0,0);
+  \end{tikzpicture}%
+  \vspace{0.15cm}%
+}
+
+\setbeamertemplate{footline}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[rulecol,line width=0.5pt]
+      ([xshift=0.95cm,yshift=0.68cm]current page.south west) --
+      ([xshift=-0.95cm,yshift=0.68cm]current page.south east);
+    \node[anchor=west,font=\scriptsize,text=muted]
+      at ([xshift=0.95cm,yshift=0.38cm]current page.south west)
+      {\insertshorttitle};
+    \node[anchor=east,font=\scriptsize,text=muted]
+      at ([xshift=-0.95cm,yshift=0.38cm]current page.south east)
+      {\textbf{\color{ink}\insertframenumber}\ /\ \inserttotalframenumber};
+  \end{tikzpicture}%
+}
+
+\newtcolorbox{edcard}[1][stone]{%
+  enhanced, colback=#1, colframe=rulecol, boxrule=0.6pt, arc=3pt,
+  left=11pt, right=11pt, top=8pt, bottom=8pt,
+  before skip=0pt, after skip=0pt
+}
+
+% ── Deck metadata ───────────────────────────────────────────────────────────
+\title[Designing Quiet Tools]{Designing Quiet Tools}
+\subtitle{Craft, clarity and calm software in an era of noise}
+\author{Clara Lindholm}
+\institute{Studio Meridian}
+\date{Design Systems Summit \textperiodcentered\ 2026}
+
+\begin{document}
+
+% ── 1. Asymmetric Swiss Cover ───────────────────────────────────────────────
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[paper] (current page.south west) rectangle (current page.north east);
+    % Full-bleed right architectural composition (40% width)
+    \coordinate (split) at ([xshift=-6.2cm]current page.north east);
+    \fill[forest] (split) rectangle (current page.south east);
+    % Warm geometric arches & sun disc inside the right panel
+    \begin{scope}
+      \clip (split) rectangle (current page.south east);
+      \fill[terra] ([xshift=-3.1cm,yshift=-3.0cm]current page.north east) circle (2.2cm);
+      \fill[paper,opacity=0.14] ([xshift=-0.5cm,yshift=1.4cm]current page.south east) circle (3.9cm);
+      \fill[paper] ([xshift=-3.1cm,yshift=0cm]current page.south east)
+        -- ++(-2.1cm,0) -- ++(0,3.1cm) arc[start angle=180,end angle=0,radius=2.1cm] -- ++(0,-3.1cm) -- cycle;
+      \fill[stone] ([xshift=-3.1cm,yshift=0cm]current page.south east)
+        -- ++(-1.35cm,0) -- ++(0,2.5cm) arc[start angle=180,end angle=0,radius=1.35cm] -- ++(0,-2.5cm) -- cycle;
+      \draw[paper,opacity=0.35,line width=0.6pt]
+        ([xshift=-5.6cm,yshift=-0.8cm]current page.north east) -- ([xshift=-0.6cm,yshift=-0.8cm]current page.north east);
+    \end{scope}
+  \end{tikzpicture}
+
+  \hspace*{0.55cm}%
+  \begin{minipage}{0.54\textwidth}
+    \raggedright\hyphenpenalty=10000
+    \vspace*{0.45cm}
+    {\color{terra}\rule{1.2cm}{2.2pt}\par}\vspace{0.28cm}
+    {\scriptsize\bfseries\color{terra}KEYNOTE \textperiodcentered\ 2026\par}\vspace{0.38cm}
+    {\displayfont\fontsize{30}{34}\selectfont\bfseries\color{ink}\inserttitle\par}
+    \vspace{0.35cm}
+    {\normalsize\color{muted}\insertsubtitle\par}
+    \vspace{1.45cm}
+    {\small\bfseries\color{ink}\insertauthor\par}\vspace{0.08cm}
+    {\footnotesize\color{muted}\insertinstitute\quad\textperiodcentered\quad\insertdate\par}
+  \end{minipage}
+  \note{Start calmly: ask the room how many notifications interrupted their morning before this talk.}
+\end{frame}
+
+% ── 2. Full-Bleed Pull Quote ────────────────────────────────────────────────
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[forest] (current page.south west) rectangle (current page.north east);
+    \node[anchor=north west,font=\displayfont\fontsize{110}{110}\selectfont\bfseries,text=terra,opacity=0.85]
+      at ([xshift=1.1cm,yshift=-0.9cm]current page.north west) {``};
+  \end{tikzpicture}
+  \hspace*{1.0cm}%
+  \begin{minipage}{0.82\textwidth}
+    \raggedright\hyphenpenalty=10000
+    \vspace{0.6cm}
+    {\displayfont\fontsize{22}{30}\selectfont\itshape\color{paper}%
+      Good software does not ask to be admired. It clears the desk so the person using it can think.\par}
+    \vspace{0.75cm}
+    {\small\color{rulecol}\rule[0.35ex]{1.2cm}{0.8pt}\quad\textbf{Opening thesis} \textperiodcentered\ Studio Meridian Design Principles}
+  \end{minipage}
+  \note{Let the quote sit on screen for three full seconds before speaking.}
+\end{frame}
+
+% ── 3. Three Editorial Pillars ──────────────────────────────────────────────
+\begin{frame}{Three principles for calm interfaces}{01 \textperiodcentered\ Framework}
+  \vspace{0.35cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.30\textwidth}
+      {\displayfont\fontsize{26}{28}\selectfont\bfseries\color{terra}01\par}\vspace{0.2cm}
+      {\normalsize\bfseries Hierarchy over chrome\par}\vspace{0.25cm}
+      {\small\color{muted}Use typography, spacing and contrast to guide the eye before reaching for borders or badges.}
+    \end{column}
+    \begin{column}{0.30\textwidth}
+      {\displayfont\fontsize{26}{28}\selectfont\bfseries\color{terra}02\par}\vspace{0.2cm}
+      {\normalsize\bfseries Instant feedback\par}\vspace{0.25cm}
+      {\small\color{muted}Every interaction under 100\,ms feels physical. Spinners break flow; quiet state transitions preserve it.}
+    \end{column}
+    \begin{column}{0.30\textwidth}
+      {\displayfont\fontsize{26}{28}\selectfont\bfseries\color{terra}03\par}\vspace{0.2cm}
+      {\normalsize\bfseries Honest defaults\par}\vspace{0.25cm}
+      {\small\color{muted}Ship sensible configurations that work on day one, and keep power controls one shortcut away.}
+    \end{column}
+  \end{columns}
+  \note{Connect each pillar to one concrete redesign example from the past year.}
+\end{frame}
+
+% ── 4. Editorial Data Story ─────────────────────────────────────────────────
+\begin{frame}{Cutting chrome cut task time in half}{02 \textperiodcentered\ Evidence}
+  \vspace{0.15cm}
+  \begin{columns}[c,totalwidth=\textwidth]
+    \begin{column}{0.38\textwidth}
+      \raggedright
+      {\displayfont\fontsize{36}{38}\selectfont\bfseries\color{terra}\textminus 47\%\par}
+      \vspace{0.15cm}
+      {\normalsize\bfseries Median time to complete a review pass\par}
+      \vspace{0.3cm}
+      {\small\color{muted}Measured across 640 sessions after collapsing three nested toolbars into one contextual header.}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[
+          ybar, bar width=24pt, bar shift=0pt,
+          width=\linewidth, height=4.6cm,
+          axis lines=left,
+          axis line style={rulecol},
+          tick style={draw=none},
+          tick label style={font=\scriptsize,text=muted},
+          ymajorgrids=true, grid style={rulecol,dashed},
+          ymin=0, ymax=100,
+          ylabel={\scriptsize Seconds per task},
+          ylabel style={text=muted},
+          symbolic x coords={2023,2024,2025,Redesigned},
+          xtick={2023,2024,2025,Redesigned},
+          nodes near coords,
+          every node near coord/.append style={font=\scriptsize\bfseries,text=ink,yshift=2pt},
+          enlarge x limits=0.22
+        ]
+          \addplot[fill=stone,draw=rulecol,line width=0.6pt] coordinates {
+            (2023,86) (2024,79) (2025,74)
+          };
+          \addplot[fill=terra,draw=terra] coordinates {
+            (Redesigned,39)
+          };
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \note{Highlight that we did not remove a single feature—only visual repetition.}
+\end{frame}
+
+% ── 5. Before / After Case Study ────────────────────────────────────────────
+\begin{frame}{What actually changed in the workspace}{03 \textperiodcentered\ Case study}
+  \vspace{0.1cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.47\textwidth}
+      \begin{edcard}[stone]
+        \raggedright
+        {\scriptsize\bfseries\color{muted}BEFORE\par}\vspace{0.14cm}
+        {\displayfont\normalsize\bfseries Competing surfaces\par}\vspace{0.2cm}
+        \begin{itemize}\small\setlength{\itemsep}{4pt}
+          \item Four permanent toolbars taking 180\,px of height.
+          \item Seven accent colours fighting for attention.
+          \item Modal popups interrupting keyboard shortcuts.
+        \end{itemize}
+      \end{edcard}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{edcard}[white]
+        \raggedright
+        {\scriptsize\bfseries\color{terra}AFTER\par}\vspace{0.14cm}
+        {\displayfont\normalsize\bfseries One calm canvas\par}\vspace{0.2cm}
+        \begin{itemize}\small\setlength{\itemsep}{4pt}
+          \item Single 40\,px header; tools appear when relevant.
+          \item Warm neutral paper with one terracotta accent.
+          \item Command palette handles every action in two keystrokes.
+        \end{itemize}
+      \end{edcard}
+    \end{column}
+  \end{columns}
+  \note{Walk through left vs right; mention how user support tickets about lost windows dropped immediately.}
+\end{frame}
+
+% ── 6. Closing Slide ────────────────────────────────────────────────────────
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[paper] (current page.south west) rectangle (current page.north east);
+    \fill[stone] ([xshift=-4.6cm]current page.north east) rectangle (current page.south east);
+    \coordinate (disc) at ([xshift=-2.3cm,yshift=3.2cm]current page.south east);
+    \fill[forest] (disc) circle (1.45cm);
+    \fill[terra] (disc) ++(0,1.45cm) arc[start angle=90,end angle=270,radius=1.45cm] -- cycle;
+  \end{tikzpicture}
+  \hspace*{0.55cm}%
+  \begin{minipage}{0.60\textwidth}
+    \raggedright\hyphenpenalty=10000
+    \vspace*{0.4cm}
+    {\color{terra}\rule{1.2cm}{2.2pt}\par}\vspace{0.3cm}
+    {\displayfont\fontsize{30}{34}\selectfont\bfseries\color{ink}Thank you.\par}
+    \vspace{0.3cm}
+    {\large\color{muted}Slides, notes and case-study writeup are online.\par}
+    \vspace{1.25cm}
+    {\small\bfseries\color{ink}\insertauthor\par}\vspace{0.1cm}
+    {\footnotesize\color{muted}clara@meridian.example\quad\textperiodcentered\quad meridian.example/quiet-tools\par}
+  \end{minipage}
+  \note{Thank the audience and invite questions.}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,5 @@
+name = "Editorial deck"
+description = "A warm Swiss-editorial 16:9 presentation pairing serif display titles with crisp sans body, geometric cover art and clean charts."
+order = 42
+category = "Presentations"
+tags = ["slides", "editorial", "minimal", "modern", "design", "swiss", "beamer"]

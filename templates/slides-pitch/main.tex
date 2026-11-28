@@ -1,0 +1,341 @@
+\documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault]{plex-sans}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shadings,fadings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+
+% True radial transparency fade for soft ambient light orbs (no hard circle edges).
+\tikzfading[name=softglow, inner color=transparent!0, outer color=transparent!100]
+
+% ── Palette ─────────────────────────────────────────────────────────────────
+% Change accent and accent2 to rebrand the entire deck in two lines.
+\definecolor{bg}{HTML}{0B1020}
+\definecolor{bgdeep}{HTML}{060913}
+\definecolor{card}{HTML}{131C31}
+\definecolor{cardline}{HTML}{24324D}
+\definecolor{ink}{HTML}{F8FAFC}
+\definecolor{muted}{HTML}{94A3B8}
+\definecolor{accent}{HTML}{38BDF8}
+\definecolor{accent2}{HTML}{818CF8}
+\definecolor{mint}{HTML}{34D399}
+\definecolor{amber}{HTML}{FBBF24}
+
+% ── Theme setup ─────────────────────────────────────────────────────────────
+\usetheme{default}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=bg}
+\setbeamercolor{normal text}{fg=ink,bg=bg}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{itemize item}{fg=accent}
+\setbeamercolor{itemize subitem}{fg=accent2}
+\setbeamertemplate{itemize items}{\raisebox{0.15ex}{\tikz\fill[accent] (0,0) circle (2.2pt);}}
+
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\small}
+
+% Subtle dark header with accent rule and minimal footline.
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.55cm}%
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=0.85cm,rightskip=0.85cm]{frametitle}%
+    {\usebeamerfont{frametitle}\insertframetitle\par}%
+    \ifx\insertframesubtitle\@empty\else%
+      \vspace{0.12cm}{\color{muted}\small\insertframesubtitle\par}%
+    \fi%
+  \end{beamercolorbox}%
+  \vspace{0.15cm}%
+}
+\setbeamertemplate{footline}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[cardline,line width=0.5pt]
+      ([xshift=0.85cm,yshift=0.62cm]current page.south west) --
+      ([xshift=-0.85cm,yshift=0.62cm]current page.south east);
+    \node[anchor=west,font=\scriptsize,text=muted]
+      at ([xshift=0.85cm,yshift=0.34cm]current page.south west)
+      {\insertshorttitle\quad\textperiodcentered\quad\insertshortauthor};
+    \node[anchor=east,font=\scriptsize\bfseries,text=muted]
+      at ([xshift=-0.85cm,yshift=0.34cm]current page.south east)
+      {\insertframenumber\ /\ \inserttotalframenumber};
+  \end{tikzpicture}%
+}
+
+% Subtle background glow on regular content slides.
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[bg] (current page.south west) rectangle (current page.north east);
+    \fill[accent2,opacity=0.14,path fading=softglow]
+      ([xshift=-1.5cm,yshift=-0.8cm]current page.north east) circle (5.6cm);
+    \fill[accent,opacity=0.10,path fading=softglow]
+      ([xshift=1.2cm,yshift=0.6cm]current page.south west) circle (4.8cm);
+  \end{tikzpicture}%
+}
+
+% ── Reusable components ─────────────────────────────────────────────────────
+\newcommand{\pill}[2][accent]{%
+  \tikz[baseline=(n.base)]\node[
+    fill=#1!16!bg, draw=#1!45!bg, line width=0.6pt,
+    rounded corners=5pt, inner xsep=8pt, inner ysep=3pt,
+    font=\scriptsize\bfseries, text=#1
+  ] (n) {#2};%
+}
+
+\newtcolorbox{pitchcard}[2][accent]{%
+  enhanced, colback=card, colframe=cardline, boxrule=0.7pt, arc=6pt,
+  left=10pt, right=10pt, top=10pt, bottom=10pt,
+  before skip=0pt, after skip=0pt,
+  borderline north={2pt}{0pt}{#1},
+  title={\color{#1}\scriptsize\bfseries\MakeUppercase{#2}},
+  coltitle=#1, attach title to upper={\par\vspace{5pt}},
+  fontupper=\small\raggedright\color{ink}
+}
+
+\newtcolorbox{metriccard}[1][accent]{%
+  enhanced, colback=card, colframe=cardline, boxrule=0.7pt, arc=6pt,
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+  before skip=0pt, after skip=0pt,
+  borderline north={2pt}{0pt}{#1},
+  halign=left
+}
+
+% ── Deck metadata ───────────────────────────────────────────────────────────
+\title[Northstar]{Reimagining Distributed Storage}
+\subtitle{Sub-millisecond durability for modern cloud infrastructure}
+\author[Northstar Labs]{Alex Rivera, Co-founder \& CEO}
+\institute{Northstar Labs}
+\date{Seed Pitch \textperiodcentered\ 2026}
+
+\begin{document}
+
+% ── 1. Hero Cover ───────────────────────────────────────────────────────────
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \shade[top color=bgdeep,bottom color=bg]
+      (current page.south west) rectangle (current page.north east);
+    % Luminous orbital mesh glow on the right half
+    \fill[accent,opacity=0.26,path fading=softglow]
+      ([xshift=-2.6cm,yshift=0.2cm]current page.east) circle (6.8cm);
+    \fill[accent2,opacity=0.22,path fading=softglow]
+      ([xshift=-5.4cm,yshift=-1.4cm]current page.north east) circle (5.0cm);
+    % Subtle architectural orbital rings
+    \begin{scope}[opacity=0.18,accent]
+      \foreach \r in {1.5,2.7,3.9,5.1} {
+        \draw[line width=0.5pt] ([xshift=-2.6cm,yshift=0.2cm]current page.east) circle (\r cm);
+      }
+      \draw[line width=0.5pt,dashed]
+        ([xshift=-2.6cm,yshift=0.2cm]current page.east) -- ++(145:5.5cm);
+      \draw[line width=0.5pt,dashed]
+        ([xshift=-2.6cm,yshift=0.2cm]current page.east) -- ++(210:5.2cm);
+      \fill[accent] ([xshift=-2.6cm,yshift=0.2cm]current page.east) circle (4pt);
+      \fill[accent2] ([xshift=-5.0cm,yshift=1.9cm]current page.east) circle (3pt);
+      \fill[mint] ([xshift=-6.0cm,yshift=-1.8cm]current page.east) circle (3pt);
+    \end{scope}
+    % Left vertical accent bar
+    \fill[accent] ([xshift=0.85cm,yshift=2.2cm]current page.south west)
+      rectangle ([xshift=0.95cm,yshift=-2.1cm]current page.north west);
+  \end{tikzpicture}
+
+  \hspace*{0.7cm}%
+  \begin{minipage}{0.68\textwidth}
+    \raggedright\hyphenpenalty=10000
+    \pill[accent]{SEED ROUND \textperiodcentered\ 2026}\par\vspace{0.5cm}
+    {\fontsize{27}{31}\selectfont\bfseries\color{ink}\inserttitle\par}
+    \vspace{0.35cm}
+    {\large\color{muted}\insertsubtitle\par}
+    \vspace{1.15cm}
+    {\small\color{ink}\textbf{\insertauthor}\par}
+    \vspace{0.08cm}
+    {\footnotesize\color{muted}\insertinstitute\quad\textperiodcentered\quad hello@northstar.example\par}
+  \end{minipage}
+  \note{Open with the single sentence investors should remember: why storage latency is now the bottleneck for AI and real-time workloads, and what Northstar changes.}
+\end{frame}
+
+% ── 2. The Problem ──────────────────────────────────────────────────────────
+\begin{frame}{The problem}{Teams still trade speed against safety every time they scale}
+  \vspace{0.15cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.31\textwidth}
+      \begin{pitchcard}[amber]{01 \textperiodcentered\ Latency tax}
+        Cross-region replication adds \textbf{40--120\,ms} to every write, stalling interactive products.
+      \end{pitchcard}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{pitchcard}[accent2]{02 \textperiodcentered\ Fragile ops}
+        Hand-tuned caches, queues and failover scripts create silent split-brain failures at 3\,am.
+      \end{pitchcard}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{pitchcard}[accent]{03 \textperiodcentered\ Cloud lock-in}
+        Proprietary managed databases triple unit costs once data crosses tens of terabytes.
+      \end{pitchcard}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.55cm}
+  \begin{tcolorbox}[enhanced,colback=card,colframe=accent!40!bg,boxrule=0.7pt,arc=6pt,left=12pt,right=12pt,top=8pt,bottom=8pt]
+    \small\color{muted}\textbf{\color{ink}Bottom line:}\quad Engineering teams spend 30\% of infrastructure time babysitting storage instead of shipping features.
+  \end{tcolorbox}
+  \note{Give one concrete customer story here instead of reading all three cards verbatim.}
+\end{frame}
+
+% ── 3. Solution Split + Vector Architecture ─────────────────────────────────
+\begin{frame}{Our solution}{One drop-in engine with local speed and global consensus}
+  \begin{columns}[c,totalwidth=\textwidth]
+    \begin{column}{0.46\textwidth}
+      \pill[mint]{DROP-IN COMPATIBLE}\par\vspace{0.35cm}
+      {\large\bfseries Zero-copy log replication at wire speed.\par}
+      \vspace{0.3cm}
+      \begin{itemize}\setlength{\itemsep}{8pt}
+        \item \textbf{0.8\,ms p99 writes} via deterministic quorum batching.
+        \item \textbf{Self-healing shards} recover from node loss in under 2 seconds.
+        \item \textbf{Runs anywhere:} bare metal, AWS, GCP or on-prem.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}[
+        node distance=0.75cm and 0.42cm,
+        box/.style={draw=cardline,fill=card,rounded corners=5pt,minimum width=1.85cm,minimum height=0.78cm,text=ink,font=\scriptsize\bfseries,align=center},
+        edge/.style={->,>=Stealth,line width=1pt,accent}
+      ]
+        \node[box,minimum width=2.2cm,draw=accent!60!bg] (app) {Client SDKs};
+        \node[box,below=0.65cm of app,minimum width=4.6cm,draw=accent2!70!bg,fill=accent2!15!card] (router) {Northstar Consensus Router};
+        \node[box,below=0.8cm of router] (n2) {Shard US};
+        \node[box,left=0.35cm of n2] (n1) {Shard EU};
+        \node[box,right=0.35cm of n2] (n3) {Shard APAC};
+        \node[below=0.35cm of n2,font=\scriptsize,text=mint] {\textbf{99.999\% durable \textperiodcentered\ zero manual failover}};
+
+        \draw[edge] (app) -- (router);
+        \draw[edge,accent2] (router) -- (n1);
+        \draw[edge,accent2] (router) -- (n2);
+        \draw[edge,accent2] (router) -- (n3);
+        \draw[<->,>=Stealth,mint,dashed,line width=0.8pt] (n1) -- (n2);
+        \draw[<->,>=Stealth,mint,dashed,line width=0.8pt] (n2) -- (n3);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \note{Walk through the diagram top to bottom in 20 seconds; highlight that clients don't rewrite queries.}
+\end{frame}
+
+% ── 4. Traction & KPIs ──────────────────────────────────────────────────────
+\begin{frame}{Traction}{Organic developer adoption turning into annual contracts}
+  \begin{columns}[c,totalwidth=\textwidth]
+    \begin{column}{0.36\textwidth}
+      \begin{metriccard}[accent]
+        {\fontsize{20}{22}\selectfont\bfseries\color{accent}4.8$\times$\par}\vspace{1pt}
+        {\scriptsize\color{muted}YoY recurring revenue growth}
+      \end{metriccard}
+      \vspace{0.14cm}
+      \begin{metriccard}[mint]
+        {\fontsize{20}{22}\selectfont\bfseries\color{mint}140k+\par}\vspace{1pt}
+        {\scriptsize\color{muted}Active clusters deployed}
+      \end{metriccard}
+      \vspace{0.14cm}
+      \begin{metriccard}[accent2]
+        {\fontsize{20}{22}\selectfont\bfseries\color{accent2}99.98\%\par}\vspace{1pt}
+        {\scriptsize\color{muted}Net dollar retention}
+      \end{metriccard}
+    \end{column}
+    \begin{column}{0.60\textwidth}
+      \begin{tcolorbox}[enhanced,colback=card,colframe=cardline,boxrule=0.7pt,arc=6pt,left=8pt,right=10pt,top=8pt,bottom=4pt]
+        {\footnotesize\bfseries\color{ink}Annual Recurring Revenue (\$k)\par}\vspace{3pt}
+        \begin{tikzpicture}
+          \begin{axis}[
+            width=\linewidth, height=4.2cm,
+            axis lines=left,
+            axis line style={cardline},
+            tick style={cardline},
+            tick label style={font=\scriptsize,text=muted},
+            ymajorgrids=true, grid style={cardline,dashed,opacity=0.6},
+            ymin=0, ymax=1500,
+            xtick={1,2,3,4,5,6},
+            xticklabels={Q3'24,Q4'24,Q1'25,Q2'25,Q3'25,Q4'25},
+            enlarge x limits=0.06
+          ]
+            \addplot[
+              smooth, line width=2pt, color=accent,
+              mark=*, mark size=2pt, mark options={fill=ink,draw=accent}
+            ] coordinates {
+              (1,110) (2,230) (3,410) (4,680) (5,990) (6,1380)
+            };
+          \end{axis}
+        \end{tikzpicture}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+  \note{Point to the inflection in Q2 when self-serve teams upgraded to enterprise SLAs.}
+\end{frame}
+
+% ── 5. Comparison Matrix ────────────────────────────────────────────────────
+\begin{frame}{Why we win}{Built for speed without giving up operational simplicity}
+  \vspace{0.15cm}
+  \begin{tcolorbox}[enhanced,colback=card,colframe=cardline,boxrule=0.7pt,arc=6pt,left=12pt,right=12pt,top=8pt,bottom=8pt,fontupper=\small\color{ink}]
+    \renewcommand{\arraystretch}{1.55}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+      \color{muted}\textbf{Capability} & \color{muted}Legacy RDBMS & \color{muted}Cloud KV Store & \color{accent}\textbf{Northstar} \\
+      \arrayrulecolor{cardline}\midrule
+      \color{ink}Multi-region p99 write & \color{muted}85\,ms & \color{muted}28\,ms & \color{mint}\textbf{0.8\,ms} \\
+      \color{ink}Strict serializability & \color{muted}Yes & \color{muted}Eventual & \color{mint}\textbf{Yes} \\
+      \color{ink}Zero-downtime resharding & \color{muted}Manual & \color{muted}Limited & \color{mint}\textbf{Automatic} \\
+      \color{ink}Self-hosted / BYOC & \color{muted}Yes & \color{muted}No & \color{mint}\textbf{Yes} \\
+      \color{ink}Cost at 50\,TB & \color{muted}\$42k/mo & \color{muted}\$31k/mo & \color{mint}\textbf{\$9k/mo} \\
+    \end{tabular*}
+  \end{tcolorbox}
+  \note{Keep the comparison factual; investors will ask how we hit 0.8 ms—be ready to mention local Raft leaders.}
+\end{frame}
+
+% ── 6. Roadmap Timeline ─────────────────────────────────────────────────────
+\begin{frame}{18-month roadmap}{Focused milestones funded by this round}
+  \vspace{0.6cm}
+  \centering
+  \begin{tikzpicture}[scale=1]
+    \draw[cardline,line width=2pt] (0,0) -- (11.35,0);
+    \draw[accent,line width=2.2pt] (0,0) -- (3.85,0);
+
+    \foreach \x/\col/\when/\head/\desc in {
+      0.2/mint/NOW/General Availability/{Core engine v1.0, 14 enterprise pilots live},
+      3.85/accent/Q3 2026/Managed Cloud/{One-click multi-region control plane on AWS \& GCP},
+      7.5/accent2/Q1 2027/Edge Replicas/{Read-local caching across 35 global edge POPs},
+      11.15/amber/Q3 2027/Scale to \$10M ARR/{Enterprise security, SOC 2 Type II \& partner channel}
+    } {
+      \fill[\col] (\x,0) circle (6pt);
+      \draw[bg,line width=2pt] (\x,0) circle (6pt);
+      \node[above=0.45cm,font=\scriptsize\bfseries,text=\col] at (\x,0) {\when};
+      \node[below=0.5cm,text width=2.7cm,align=center,anchor=north] at (\x,0) {%
+        {\small\bfseries\color{ink}\head\par}\vspace{3pt}%
+        {\scriptsize\color{muted}\desc\par}%
+      };
+    }
+  \end{tikzpicture}
+  \note{Tie each milestone directly to hiring and the 18-month runway.}
+\end{frame}
+
+% ── 7. Closing / CTA ────────────────────────────────────────────────────────
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \shade[top color=bgdeep,bottom color=bg]
+      (current page.south west) rectangle (current page.north east);
+    \fill[accent,opacity=0.22,path fading=softglow]
+      (current page.center) circle (6.8cm);
+    \fill[accent2,opacity=0.18,path fading=softglow]
+      ([xshift=3.5cm,yshift=-1.2cm]current page.center) circle (4.8cm);
+  \end{tikzpicture}
+  \centering
+  \pill[mint]{RAISING \$4.5M SEED}\par\vspace{0.55cm}
+  {\fontsize{28}{32}\selectfont\bfseries\color{ink}Let's build what comes next.\par}
+  \vspace{0.4cm}
+  {\large\color{muted}Questions, live demo, and full benchmark suite available now.\par}
+  \vspace{1.0cm}
+  \begin{tikzpicture}
+    \node[fill=card,draw=cardline,rounded corners=8pt,inner xsep=18pt,inner ysep=9pt,font=\small,text=ink]
+      {\textbf{alex@northstar.example}\quad\color{cardline}|\quad\color{accent}\textbf{northstar.example}};
+  \end{tikzpicture}
+  \note{Pause, thank the room, and open for questions.}
+\end{frame}
+
+\end{document}
